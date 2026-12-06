@@ -30,7 +30,7 @@ const AdminDashboard = () => {
 
   const handleLogout = () => {
     logout()
-    navigate('/admin/login')
+    navigate('/daddyiskooolz/login')
   }
 
   return (
@@ -57,12 +57,12 @@ const AdminDashboard = () => {
           <div className='bg-white rounded-xl border border-gray-100 p-6'>
             <p className='text-sm text-gray-500 mb-1'>Total Products</p>
             <p className='text-3xl font-bold text-gray-900'>{productsData?.pagination?.total || 0}</p>
-            <Link to='/admin/products' className='text-xs text-gray-400 hover:text-gray-900 transition mt-2 block'>Manage products</Link>
+            <Link to='/daddyiskooolz/products' className='text-xs text-gray-400 hover:text-gray-900 transition mt-2 block'>Manage products</Link>
           </div>
           <div className='bg-white rounded-xl border border-gray-100 p-6'>
             <p className='text-sm text-gray-500 mb-1'>Total Inquiries</p>
             <p className='text-3xl font-bold text-gray-900'>{inquiriesData?.pagination?.total || 0}</p>
-            <Link to='/admin/inquiries' className='text-xs text-gray-400 hover:text-gray-900 transition mt-2 block'>View inquiries</Link>
+            <Link to='/daddyiskooolz/inquiries' className='text-xs text-gray-400 hover:text-gray-900 transition mt-2 block'>View inquiries</Link>
           </div>
           <div className='bg-white rounded-xl border border-gray-100 p-6'>
             <p className='text-sm text-gray-500 mb-1'>Categories</p>
@@ -76,7 +76,7 @@ const AdminDashboard = () => {
           <div className='bg-white rounded-xl border border-gray-100 p-6'>
             <div className='flex items-center justify-between mb-4'>
               <h2 className='font-semibold text-gray-900'>Recent Products</h2>
-              <Link to='/admin/products' className='text-xs text-gray-400 hover:text-gray-900 transition'>View all</Link>
+              <Link to='/daddyiskooolz/products' className='text-xs text-gray-400 hover:text-gray-900 transition'>View all</Link>
             </div>
             <div className='space-y-3'>
               {products.map((product) => (
@@ -89,7 +89,7 @@ const AdminDashboard = () => {
                 </div>
               ))}
             </div>
-            <Link to='/admin/products' className='mt-4 block w-full py-2 border border-gray-200 rounded-lg text-sm text-center text-gray-600 hover:border-gray-900 transition'>
+            <Link to='/daddyiskooolz/products' className='mt-4 block w-full py-2 border border-gray-200 rounded-lg text-sm text-center text-gray-600 hover:border-gray-900 transition'>
               Add New Product
             </Link>
           </div>
@@ -98,7 +98,7 @@ const AdminDashboard = () => {
           <div className='bg-white rounded-xl border border-gray-100 p-6'>
             <div className='flex items-center justify-between mb-4'>
               <h2 className='font-semibold text-gray-900'>Recent Inquiries</h2>
-              <Link to='/admin/inquiries' className='text-xs text-gray-400 hover:text-gray-900 transition'>View all</Link>
+              <Link to='/daddyiskooolz/inquiries' className='text-xs text-gray-400 hover:text-gray-900 transition'>View all</Link>
             </div>
             <div className='space-y-3'>
               {inquiries.length === 0 ? (
@@ -121,7 +121,7 @@ const AdminDashboard = () => {
                 ))
               )}
             </div>
-            <Link to='/admin/inquiries' className='mt-4 block w-full py-2 border border-gray-200 rounded-lg text-sm text-center text-gray-600 hover:border-gray-900 transition'>
+            <Link to='/daddyiskooolz/inquiries' className='mt-4 block w-full py-2 border border-gray-200 rounded-lg text-sm text-center text-gray-600 hover:border-gray-900 transition'>
               View All Inquiries
             </Link>
           </div>

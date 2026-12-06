@@ -5,7 +5,7 @@ import logo from '../../assets/logo.png'
 
 const AdminLogin = () => {
   const navigate = useNavigate()
-  const [form, setForm] = useState({ email: '', password: '' })
+  const [form, setForm] = useState({ username: '', password: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -19,9 +19,9 @@ const AdminLogin = () => {
     setError('')
     try {
       await login(form)
-      navigate('/admin')
-    } catch (_err) {
-      setError('Invalid email or password')
+      navigate('/daddyiskooolz')
+    } catch {
+      setError('Invalid username or password')
     } finally {
       setLoading(false)
     }
@@ -41,15 +41,16 @@ const AdminLogin = () => {
         <div className='bg-white rounded-xl border border-gray-100 p-8 admin-page'>
           <form onSubmit={handleSubmit} className='space-y-4'>
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>Email</label>
+              <label className='block text-sm font-medium text-gray-700 mb-1'>Username</label>
               <input
-                type='email'
-                name='email'
-                value={form.email}
+                type='text'
+                name='username'
+                value={form.username}
                 onChange={handleChange}
+                autoComplete='username'
                 required
                 className='w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gray-400 transition'
-                placeholder='admin@hardware.com'
+                placeholder='Enter username'
               />
             </div>
             <div>
@@ -75,12 +76,6 @@ const AdminLogin = () => {
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          <div className='mt-6 pt-6 border-t border-gray-100'>
-            <p className='text-xs text-gray-400 text-center'>
-              Default: admin@hardware.com / admin123
-            </p>
-          </div>
         </div>
       </div>
     </div>

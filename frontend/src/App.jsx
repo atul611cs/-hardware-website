@@ -9,6 +9,7 @@ import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import TermsAndConditions from './pages/TermsAndConditions.jsx'
+import NotFound from './pages/NotFound.jsx'
 import AdminLogin from './pages/Admin/AdminLogin.jsx'
 import AdminDashboard from './pages/Admin/AdminDashboard.jsx'
 import AdminProducts from './pages/Admin/AdminProducts.jsx'
@@ -34,10 +35,13 @@ function App() {
         <Route path='/terms-of-use' element={<><Navbar /><main><TermsAndConditions /></main><Footer /></>} />
 
         {/* Admin routes — no Navbar/Footer */}
-        <Route path='/admin/login' element={<AdminLogin />} />
-        <Route path='/admin' element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-        <Route path='/admin/products' element={<ProtectedRoute><AdminProducts /></ProtectedRoute>} />
-        <Route path='/admin/inquiries' element={<ProtectedRoute><AdminInquiries /></ProtectedRoute>} />
+        <Route path='/daddyiskooolz/login' element={<AdminLogin />} />
+        <Route path='/daddyiskooolz' element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+        <Route path='/daddyiskooolz/products' element={<ProtectedRoute><AdminProducts /></ProtectedRoute>} />
+        <Route path='/daddyiskooolz/inquiries' element={<ProtectedRoute><AdminInquiries /></ProtectedRoute>} />
+
+        {/* 404 catch-all */}
+        <Route path='*' element={<><Navbar /><main><NotFound /></main><Footer /></>} />
       </Routes>
     </BrowserRouter>
   )

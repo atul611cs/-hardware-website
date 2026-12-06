@@ -4,17 +4,27 @@ import prisma from "../services/prisma.service.js";
 
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { username, email, password } = req.body;
+    const identifier = (username || email || "").trim();
 
-    // check if admin exists
-    const admin = await prisma.admin.findUnique({
-      where: { email },
+    if (!identifier || !password) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid username or password",
+      });
+    }
+
+    // check if admin exists by email or name
+    const admin = await prisma.admin.findFirst({
+      where: {
+        OR: [{ email: identifier }, { name: identifier }],
+      },
     });
 
     if (!admin) {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Invalid username or password",
       });
     }
 
@@ -24,7 +34,7 @@ export const login = async (req, res) => {
     if (!isMatch) {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Invalid username or password",
       });
     }
 
