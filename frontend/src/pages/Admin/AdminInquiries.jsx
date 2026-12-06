@@ -25,7 +25,7 @@ const AdminInquiries = () => {
   const inquiries = data?.data || []
 
   return (
-    <div className='min-h-screen bg-gray-50'>
+    <div className='min-h-screen bg-gray-50 text-gray-900 admin-page'>
       <header className='bg-white border-b border-gray-100'>
         <div className='max-w-7xl mx-auto px-4 py-4 flex items-center gap-4'>
           <Link to='/admin' className='text-sm text-gray-500 hover:text-gray-900 transition'>Dashboard</Link>

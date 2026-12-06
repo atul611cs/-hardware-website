@@ -15,6 +15,7 @@ const Navbar = () => {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [mobileCategoryOpen, setMobileCategoryOpen] = useState(false)
+  const [expandedCategorySlug, setExpandedCategorySlug] = useState(null)
   const searchRef = useRef(null)
 
   const { data: searchResults, isFetching } = useQuery({
@@ -38,6 +39,7 @@ const Navbar = () => {
     setMobileOpen(false)
     setActiveDropdown(null)
     setMobileCategoryOpen(false)
+    setExpandedCategorySlug(null)
   }, [location.pathname])
 
   useEffect(() => {
@@ -67,62 +69,37 @@ const Navbar = () => {
 
   return (
     <header className='sticky top-0 z-50 w-full'>
-      {/* Top Announcement & Quick Contact Bar */}
-      <div className='bg-[#0a0a0a]/90 backdrop-blur-md text-[#9CA3AF] text-xs py-2 border-b border-white/5'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center gap-3'>
-          <span className='tracking-wider text-[11px] uppercase text-[#9CA3AF] flex items-center gap-1.5'>
-            <span className='w-1.5 h-1.5 rounded-full bg-[#C89E47] animate-pulse'></span>
-            Proudly Made in India
-          </span>
-          <div className='flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs'>
-            <a
-              href='tel:+911234567890'
-              className='hover:text-[#C89E47] transition-colors duration-300 font-medium'
-            >
-              +91 12345 67890
-            </a>
-            <a
-              href='mailto:info@hardware.com'
-              className='hidden sm:inline hover:text-[#C89E47] transition-colors duration-300 font-medium'
-            >
-              info@hardware.com
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Glassmorphic Navigation Bar */}
       <div className='relative glass-nav noise-overlay bg-[#121212]/85 backdrop-blur-xl border-b border-[#C89E47]/30 shadow-[0_8px_32px_rgba(0,0,0,0.5)]'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6'>
           <div className='flex items-center justify-between h-[4.75rem] md:h-[5.25rem] gap-4'>
 
             {/* Brand Logo */}
-            <Link to='/' className='flex items-center gap-3.5 shrink-0 group'>
-              <div className='h-12 sm:h-14 md:h-16 flex items-center justify-center'>
+            <Link to='/' className='flex items-center gap-2 sm:gap-3 shrink-0 group max-w-[calc(100vw-72px)] sm:max-w-none'>
+              <div className='h-9 sm:h-11 lg:h-14 flex items-center justify-center shrink-0'>
                 <img
                   src={logo}
-                  alt='Balaji Hardware'
-                  className='h-11 sm:h-14 md:h-15 w-auto object-contain drop-shadow-[0_0_15px_rgba(200,158,71,0.4)] group-hover:scale-105 transition-transform duration-500 ease-out'
+                  alt='Balaji Founders & Engineers'
+                  className='h-8 sm:h-10 lg:h-[52px] w-auto object-contain drop-shadow-[0_0_15px_rgba(200,158,71,0.4)] group-hover:scale-105 transition-transform duration-500 ease-out'
                 />
               </div>
-              <div className='flex flex-col'>
-                <span className='font-display font-bold text-[#F5F0E6] text-xl sm:text-2xl tracking-tight leading-tight group-hover:text-white transition-colors duration-300'>
-                  Balaji
+              <div className='flex flex-col min-w-0'>
+                <span className='font-display font-bold text-[13px] sm:text-base md:text-lg lg:text-xl xl:text-2xl tracking-wide text-[#F5F0E6] leading-tight group-hover:text-white transition-colors duration-300'>
+                  Balaji Founders & Engineers
                 </span>
-                <span className='text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#C89E47] font-semibold leading-none mt-0.5'>
-                  Hardware • Estd 1980
+                <span className='text-[9px] sm:text-[10px] lg:text-[11px] uppercase tracking-[0.22em] text-[#C89E47] font-semibold leading-none mt-0.5'>
+                  ESTD 1980
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links (md: and above) */}
-            <nav className='hidden md:flex items-center justify-center gap-1 lg:gap-2'>
+            {/* Desktop Navigation Links (lg: and above) */}
+            <nav className='hidden lg:flex items-center justify-center gap-0.5 xl:gap-2'>
               {/* Home Link */}
               <NavLink
                 to='/'
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${
-                    isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
                   }`
                 }
               >
@@ -130,9 +107,8 @@ const Navbar = () => {
                   <>
                     <span>Home</span>
                     <span
-                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${
-                        isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
-                      }`}
+                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
                     />
                   </>
                 )}
@@ -147,8 +123,7 @@ const Navbar = () => {
                 <NavLink
                   to='/products'
                   className={({ isActive }) =>
-                    `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 flex items-center gap-1.5 ${
-                      isActive || activeDropdown === 'products' ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                    `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 flex items-center gap-1.5 ${isActive || activeDropdown === 'products' ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
                     }`
                   }
                 >
@@ -156,9 +131,8 @@ const Navbar = () => {
                     <>
                       <span>Products</span>
                       <svg
-                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                          activeDropdown === 'products' ? 'rotate-180 text-[#C89E47]' : 'group-hover:rotate-180'
-                        }`}
+                        className={`w-3.5 h-3.5 transition-transform duration-300 ${activeDropdown === 'products' ? 'rotate-180 text-[#C89E47]' : 'group-hover:rotate-180'
+                          }`}
                         fill='none'
                         stroke='currentColor'
                         viewBox='0 0 24 24'
@@ -166,9 +140,8 @@ const Navbar = () => {
                         <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
                       </svg>
                       <span
-                        className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${
-                          isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
-                        }`}
+                        className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                          }`}
                       />
                     </>
                   )}
@@ -256,8 +229,7 @@ const Navbar = () => {
               <NavLink
                 to='/about'
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${
-                    isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
                   }`
                 }
               >
@@ -265,9 +237,8 @@ const Navbar = () => {
                   <>
                     <span>About</span>
                     <span
-                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${
-                        isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
-                      }`}
+                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
                     />
                   </>
                 )}
@@ -277,8 +248,7 @@ const Navbar = () => {
               <NavLink
                 to='/contact'
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${
-                    isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
                   }`
                 }
               >
@@ -286,19 +256,18 @@ const Navbar = () => {
                   <>
                     <span>Contact</span>
                     <span
-                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${
-                        isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
-                      }`}
+                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
                     />
                   </>
                 )}
               </NavLink>
             </nav>
 
-            {/* Desktop Actions (Search & Quote CTA - md: and above) */}
-            <div className='hidden md:flex items-center gap-3 shrink-0'>
+            {/* Desktop Actions (Search & Quote CTA - lg: and above) */}
+            <div className='hidden lg:flex items-center gap-3 shrink-0'>
               {/* Desktop Elongated Search Bar */}
-              <div ref={searchRef} className="relative group hidden md:block">
+              <div ref={searchRef} className="relative group hidden lg:block">
                 <form onSubmit={handleSearchSubmit}>
                   <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     <svg
@@ -320,7 +289,7 @@ const Navbar = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search here..."
-                    className="block w-64 lg:w-72 p-2 pl-10 pr-8 text-sm text-[#F5F0E6] bg-[#141311]/60 backdrop-blur-md border border-[#C89E47]/30 rounded-full focus:ring-1 focus:ring-[#C89E47] focus:border-[#C89E47] outline-none transition-all duration-300 placeholder-[#A39A8A]"
+                    className="block w-48 xl:w-64 2xl:w-72 p-2 pl-10 pr-8 text-sm text-[#F5F0E6] bg-[#141311]/60 backdrop-blur-md border border-[#C89E47]/30 rounded-full focus:ring-1 focus:ring-[#C89E47] focus:border-[#C89E47] outline-none transition-all duration-300 placeholder-[#A39A8A]"
                   />
                   {searchQuery && (
                     <button
@@ -411,8 +380,8 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Mobile Hamburger Button (visible only on md:hidden) */}
-            <div className='flex items-center gap-2 md:hidden'>
+            {/* Mobile & Tablet Hamburger Button (visible below lg:) */}
+            <div className='flex items-center gap-2 lg:hidden'>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className='p-2.5 rounded-xl bg-[#141311]/60 border border-[#C89E47]/30 text-[#A39A8A] hover:text-[#C89E47] hover:border-[#C89E47] transition-all duration-300'
@@ -431,7 +400,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Menu Drawer / Dropdown (Obsidian & Brushed Brass aesthetic) */}
+        {/* Mobile & Tablet Menu Drawer / Dropdown (Obsidian & Brushed Brass aesthetic) */}
         <AnimatePresence>
           {mobileOpen && (
             <MotionDiv
@@ -439,10 +408,10 @@ const Navbar = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className='md:hidden overflow-hidden bg-[#141311]/95 backdrop-blur-xl border-b border-[#C89E47]/30 absolute top-full left-0 w-full flex flex-col p-4 z-50 shadow-[0_20px_50px_rgba(0,0,0,0.9)]'
+              className='lg:hidden overflow-hidden bg-[#141311]/95 backdrop-blur-xl border-b border-[#C89E47]/30 absolute top-full left-0 w-full flex flex-col p-4 z-50 shadow-[0_20px_50px_rgba(0,0,0,0.9)]'
             >
               <div className='space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto pb-4'>
-                
+
                 {/* Full-width Search Bar inside Mobile Drawer */}
                 <form onSubmit={handleSearchSubmit} className='relative flex items-center'>
                   <div className='absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none'>
@@ -496,10 +465,9 @@ const Navbar = () => {
                   <NavLink
                     to='/'
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
-                        isActive
-                          ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
-                          : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${isActive
+                        ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
+                        : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
                       }`
                     }
                     onClick={() => setMobileOpen(false)}
@@ -507,40 +475,38 @@ const Navbar = () => {
                     Home
                   </NavLink>
 
-                  {/* Products Clickable Accordion (Stacked cleanly without overlapping) */}
+                  {/* Products Nested Accordion (Main categories first, expand subcategories on tap) */}
                   <div className='rounded-xl overflow-hidden border border-white/5 bg-white/[0.02]'>
-                    <div className='flex items-center justify-between py-2.5 px-3.5 text-sm font-medium tracking-wide text-[#F5F0E6]'>
-                      <NavLink
-                        to='/products'
-                        className={({ isActive }) =>
-                          `flex-1 transition-colors ${isActive ? 'text-[#C89E47] font-semibold' : 'hover:text-[#C89E47]'}`
-                        }
-                        onClick={() => setMobileOpen(false)}
+                    <button
+                      type='button'
+                      onClick={() => {
+                        setMobileCategoryOpen((prev) => !prev)
+                        if (mobileCategoryOpen) setExpandedCategorySlug(null)
+                      }}
+                      className={`w-full flex items-center justify-between py-2.5 px-3.5 text-sm font-medium tracking-wide transition-colors ${
+                        location.pathname.startsWith('/products') || location.pathname.startsWith('/category')
+                          ? 'text-[#C89E47] font-semibold'
+                          : 'text-[#F5F0E6] hover:text-[#C89E47]'
+                      }`}
+                      aria-expanded={mobileCategoryOpen}
+                      aria-label='Toggle Products Categories'
+                    >
+                      <span>Products</span>
+                      <svg
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          mobileCategoryOpen ? 'rotate-180 text-[#C89E47]' : 'text-[#A39A8A]'
+                        }`}
+                        fill='none'
+                        stroke='currentColor'
+                        viewBox='0 0 24 24'
                       >
-                        Products
-                      </NavLink>
-                      <button
-                        type='button'
-                        onClick={() => setMobileCategoryOpen(!mobileCategoryOpen)}
-                        className='p-1.5 rounded-lg text-[#A39A8A] hover:text-[#C89E47] hover:bg-white/5 transition-colors'
-                        aria-label='Toggle Products Categories'
-                      >
-                        <svg
-                          className={`w-4 h-4 transition-transform duration-300 ${
-                            mobileCategoryOpen ? 'rotate-180 text-[#C89E47]' : ''
-                          }`}
-                          fill='none'
-                          stroke='currentColor'
-                          viewBox='0 0 24 24'
-                        >
-                          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
-                        </svg>
-                      </button>
-                    </div>
+                        <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
+                      </svg>
+                    </button>
 
-                    {/* Collapsible Category List */}
+                    {/* Collapsible Main Category List */}
                     {mobileCategoryOpen && (
-                      <div className='pl-4 pr-3 pb-3 pt-1 space-y-2.5 border-t border-white/5'>
+                      <div className='px-3 pb-3 pt-1.5 space-y-1.5 border-t border-white/5'>
                         <Link
                           to='/products'
                           className='block py-1.5 px-2.5 text-xs font-semibold text-[#C89E47] hover:underline'
@@ -549,44 +515,86 @@ const Navbar = () => {
                           → View All Products Catalog
                         </Link>
 
-                        {dbCategories.map((cat) => (
-                          <div key={cat.slug} className='space-y-1 pl-1 border-l-2 border-[#C89E47]/30'>
-                            <NavLink
-                              to={`/category/${cat.slug}`}
-                              className={({ isActive }) =>
-                                `block py-1 px-2.5 rounded-lg text-xs font-medium transition-colors ${
-                                  isActive
-                                    ? 'text-[#C89E47] font-semibold bg-[#C89E47]/10'
-                                    : 'text-[#F5F0E6] hover:text-[#C89E47]'
-                                }`
-                              }
-                              onClick={() => setMobileOpen(false)}
-                            >
-                              {cat.name}
-                            </NavLink>
+                        {dbCategories.map((cat) => {
+                          const hasChildren = Boolean(cat.children && cat.children.length > 0)
+                          const isCatOpen = expandedCategorySlug === cat.slug
 
-                            {cat.children && cat.children.length > 0 && (
-                              <div className='pl-4 space-y-1'>
-                                {cat.children.map((sub) => (
+                          if (!hasChildren) {
+                            return (
+                              <NavLink
+                                key={cat.slug}
+                                to={`/category/${cat.slug}`}
+                                className={({ isActive }) =>
+                                  `block py-2 px-2.5 rounded-lg text-xs font-medium transition-colors ${
+                                    isActive
+                                      ? 'text-[#C89E47] font-semibold bg-[#C89E47]/10'
+                                      : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                                  }`
+                                }
+                                onClick={() => setMobileOpen(false)}
+                              >
+                                {cat.name}
+                              </NavLink>
+                            )
+                          }
+
+                          return (
+                            <div key={cat.slug} className='rounded-lg bg-white/[0.02] border border-white/5 overflow-hidden'>
+                              <button
+                                type='button'
+                                onClick={() => setExpandedCategorySlug(isCatOpen ? null : cat.slug)}
+                                className={`w-full flex items-center justify-between py-2 px-2.5 text-xs font-medium transition-colors ${
+                                  isCatOpen ? 'text-[#C89E47] bg-[#C89E47]/10' : 'text-[#F5F0E6] hover:text-[#C89E47]'
+                                }`}
+                                aria-expanded={isCatOpen}
+                              >
+                                <span>{cat.name}</span>
+                                <svg
+                                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                                    isCatOpen ? 'rotate-180 text-[#C89E47]' : 'text-[#A39A8A]'
+                                  }`}
+                                  fill='none'
+                                  stroke='currentColor'
+                                  viewBox='0 0 24 24'
+                                >
+                                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
+                                </svg>
+                              </button>
+
+                              {isCatOpen && (
+                                <div className='pl-3 pr-2 pb-2 pt-1 space-y-1 border-t border-white/5'>
                                   <NavLink
-                                    key={sub.slug}
-                                    to={`/category/${sub.slug}`}
+                                    to={`/category/${cat.slug}`}
                                     className={({ isActive }) =>
-                                      `block py-0.5 text-[11px] transition-colors ${
-                                        isActive
-                                          ? 'text-[#C89E47] font-medium'
-                                          : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                                      `block py-1 px-2 rounded text-[11px] font-semibold transition-colors ${
+                                        isActive ? 'text-[#C89E47]' : 'text-[#C89E47]/90 hover:text-[#EAC775]'
                                       }`
                                     }
                                     onClick={() => setMobileOpen(false)}
                                   >
-                                    • {sub.name}
+                                    View all {cat.name}
                                   </NavLink>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        ))}
+                                  {cat.children.map((sub) => (
+                                    <NavLink
+                                      key={sub.slug}
+                                      to={`/category/${sub.slug}`}
+                                      className={({ isActive }) =>
+                                        `block py-1 px-2 rounded text-[11px] transition-colors ${
+                                          isActive
+                                            ? 'text-[#C89E47] font-medium bg-[#C89E47]/10'
+                                            : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                                        }`
+                                      }
+                                      onClick={() => setMobileOpen(false)}
+                                    >
+                                      • {sub.name}
+                                    </NavLink>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
                       </div>
                     )}
                   </div>
@@ -595,10 +603,9 @@ const Navbar = () => {
                   <NavLink
                     to='/about'
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
-                        isActive
-                          ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
-                          : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${isActive
+                        ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
+                        : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
                       }`
                     }
                     onClick={() => setMobileOpen(false)}
@@ -610,10 +617,9 @@ const Navbar = () => {
                   <NavLink
                     to='/contact'
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
-                        isActive
-                          ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
-                          : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${isActive
+                        ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
+                        : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
                       }`
                     }
                     onClick={() => setMobileOpen(false)}

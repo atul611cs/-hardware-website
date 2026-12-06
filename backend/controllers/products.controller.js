@@ -13,7 +13,11 @@ export const getAllProducts = async (req, res) => {
     } = req.query;
 
     const where = {};
-    if (category) where.category = { slug: category };
+    if (category) {
+      where.category = {
+        OR: [{ slug: category }, { parent: { slug: category } }],
+      };
+    }
     if (finish) where.finishes = { some: { name: finish } };
     if (featured) where.isFeatured = true;
     where.isActive = true;
@@ -66,7 +70,9 @@ export const getProductBySlug = async (req, res) => {
     const product = await prisma.product.findUnique({
       where: { slug: req.params.slug },
       include: {
-        category: true,
+        category: {
+          include: { parent: true },
+        },
         images: { orderBy: { order: "asc" } },
         finishes: true,
         specs: true,
