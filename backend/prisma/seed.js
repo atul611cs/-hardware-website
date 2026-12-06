@@ -19,15 +19,15 @@ async function main() {
   await prisma.admin.deleteMany({});
 
   // ── Admin ─────────────────────────────────────────────────────────────────
-  const hashedPassword = await bcrypt.hash("admin123", 10);
+  const hashedPassword = await bcrypt.hash("B@laji#1985", 10);
   await prisma.admin.create({
     data: {
-      email: "admin@hardware.com",
+      email: "Uzzilated",
       password: hashedPassword,
-      name: "Admin User",
+      name: "Uzzilated",
     },
   });
-  console.log("Admin created — email: admin@hardware.com, password: admin123");
+  console.log("Admin created — username: Uzzilated");
 
   // ── Categories ────────────────────────────────────────────────────────────
   const architectural = await prisma.category.create({
