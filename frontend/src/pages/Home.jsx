@@ -124,14 +124,14 @@ const Home = () => {
   return (
     <div className='bg-[#0A0A0A] text-[#F5F0E6] min-h-screen selection:bg-[#C89E47]/30 selection:text-white overflow-x-hidden w-full'>
       {/* Hero Section */}
-      <section className='relative overflow-hidden noise-overlay min-h-0 lg:min-h-[calc(100vh-120px)] flex items-center border-b border-white/5 py-8 sm:py-12 md:py-16 lg:py-20 bg-[#0A0A0A]'>
+      <section className='relative overflow-hidden noise-overlay min-h-[calc(100vh-120px)] flex items-center border-b border-white/5 py-8 md:py-12 bg-[#0A0A0A]'>
         {/* Localized Ambient Glow strictly positioned behind floating cards on the right */}
         <div className='pointer-events-none absolute inset-0 overflow-hidden'>
-          <div className='absolute right-[-10%] top-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] md:w-[600px] h-[350px] sm:h-[500px] md:h-[600px] bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.14)_0%,rgba(200,158,71,0.03)_45%,transparent_70%)] blur-3xl pointer-events-none' />
+          <div className='absolute right-[-10%] top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.14)_0%,rgba(200,158,71,0.03)_45%,transparent_70%)] blur-3xl pointer-events-none' />
         </div>
 
         <div className='relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full'>
-          <div className='flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 lg:gap-14'>
+          <div className='flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14'>
 
             {/* Left Content Column (Pure #0A0A0A Background) */}
             <div className='w-full lg:w-7/12 text-left z-10'>
@@ -140,7 +140,7 @@ const Home = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className='inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#C89E47] mb-3 sm:mb-5 px-3 py-1.5 rounded-full bg-[#C89E47]/10 border border-[#C89E47]/30 backdrop-blur-md shadow-[0_0_15px_rgba(200,158,71,0.15)]'>
+                <span className='inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#C89E47] mb-4 sm:mb-5 px-3.5 py-1.5 rounded-full bg-[#C89E47]/10 border border-[#C89E47]/30 backdrop-blur-md shadow-[0_0_15px_rgba(200,158,71,0.15)]'>
                   <span className='w-1.5 h-1.5 rounded-full bg-[#C89E47] animate-ping'></span>
                   Precision Hardware Manufacturer
                 </span>
@@ -156,7 +156,7 @@ const Home = () => {
                 <div className='flex flex-wrap items-center gap-3 sm:gap-4'>
                   <Link
                     to='/products'
-                    className='inline-flex items-center justify-center !px-6 sm:!px-8 !py-3 sm:!py-3.5 text-xs sm:text-sm uppercase tracking-wider rounded-full bg-gradient-to-b from-[#C89E47] to-[#A87E27] text-[#0A0A0A] font-bold shadow-[0_0_20px_rgba(200,158,71,0.3)] hover:shadow-[0_0_30px_rgba(200,158,71,0.5)] hover:scale-[1.03] border border-[#EAC775]/50 transition-all duration-300 text-center whitespace-nowrap'
+                    className='inline-flex items-center justify-center !px-8 !py-3.5 text-sm uppercase tracking-wider rounded-full bg-gradient-to-b from-[#C89E47] to-[#A87E27] text-[#0A0A0A] font-bold shadow-[0_0_20px_rgba(200,158,71,0.3)] hover:shadow-[0_0_30px_rgba(200,158,71,0.5)] hover:scale-[1.03] border border-[#EAC775]/50 transition-all duration-300 text-center'
                   >
                     Browse Products
                   </Link>
@@ -170,38 +170,80 @@ const Home = () => {
               </motion.div>
             </div>
 
-            {/* Right Graphic / Parallax Floating Grid (Staggered 2-col on mobile, floating cluster on sm+) */}
-            <div className='w-full lg:w-5/12 flex items-center justify-center mt-1 sm:mt-4 lg:mt-0'>
-              <div className='relative w-full grid grid-cols-2 gap-3.5 items-start sm:block sm:h-[440px] md:h-[500px] sm:max-w-md lg:max-w-lg mx-auto'>
+            {/* Right Graphic / Parallax Floating Grid */}
+            <div className='w-full lg:w-5/12 flex items-center justify-center'>
+              <div className='relative w-full h-[500px] max-w-lg mx-auto'>
                 {/* Background ambient radial highlight localized behind floating cluster */}
                 <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.12)_0%,transparent_70%)] pointer-events-none' />
 
-                {featuredProducts.map((product) => (
-                  <motion.div
-                    key={product.title}
-                    animate={isSmUp ? product.animation : { y: 0 }}
-                    transition={isSmUp ? product.transition : { duration: 0.2 }}
-                    className={product.className}
-                  >
-                    <div className='relative w-[88px] h-[88px] sm:w-[104px] sm:h-[104px] md:w-[120px] md:h-[120px] flex items-center justify-center mb-2 sm:mb-3'>
-                      <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.15)_0%,transparent_70%)] rounded-full pointer-events-none' />
-                      <div className='relative z-10 w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] md:w-[104px] md:h-[104px] flex items-center justify-center'>
-                        {product.icon ? (
-                          product.icon
-                        ) : (
-                          <img
-                            src={product.imageUrl}
-                            alt={product.title}
-                            className='w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(200,158,71,0.25)] group-hover:scale-105 transition-transform duration-300'
-                          />
-                        )}
-                      </div>
-                    </div>
-                    <span className='font-display text-xs sm:text-sm font-semibold tracking-widest text-[#C89E47] uppercase'>
-                      {product.title}
-                    </span>
-                  </motion.div>
-                ))}
+                {/* Card 1: Top-Right (Hinges) */}
+                <motion.div
+                  animate={{ y: [0, -15, 0] }}
+                  transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0 }}
+                  className='absolute top-2 right-4 sm:right-8 w-44 sm:w-48 bg-[#141311]/60 backdrop-blur-md border border-[#C89E47]/30 rounded-2xl p-4 flex flex-col items-center justify-center shadow-2xl hover:border-[#C89E47] transition-colors duration-300 z-10 group'
+                >
+                  <div className='relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-3'>
+                    <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.15)_0%,transparent_70%)] rounded-full pointer-events-none' />
+                    <img
+                      src='/hinge-placeholder.png'
+                      alt='Hinges'
+                      onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = '/hinge-placeholder.svg'
+                      }}
+                      className='relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain filter drop-shadow-[0_4px_12px_rgba(200,158,71,0.25)] group-hover:scale-105 transition-transform duration-300'
+                    />
+                  </div>
+                  <span className='font-display text-xs sm:text-sm font-semibold tracking-widest text-[#C89E47] uppercase'>
+                    Hinges
+                  </span>
+                </motion.div>
+
+                {/* Card 2: Center (Bolts) */}
+                <motion.div
+                  animate={{ y: [0, -15, 0] }}
+                  transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+                  className='absolute top-36 left-10 sm:left-16 md:left-20 w-48 sm:w-52 bg-[#141311]/60 backdrop-blur-md border border-[#C89E47]/30 rounded-2xl p-4 flex flex-col items-center justify-center shadow-2xl hover:border-[#C89E47] transition-colors duration-300 z-20 group'
+                >
+                  <div className='relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center mb-3'>
+                    <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.15)_0%,transparent_70%)] rounded-full pointer-events-none' />
+                    <img
+                      src='/bolt-placeholder.png'
+                      alt='Bolts'
+                      onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = '/bolt-placeholder.svg'
+                      }}
+                      className='relative z-10 w-24 h-24 sm:w-28 sm:h-28 object-contain filter drop-shadow-[0_4px_12px_rgba(200,158,71,0.25)] group-hover:scale-105 transition-transform duration-300'
+                    />
+                  </div>
+                  <span className='font-display text-xs sm:text-sm font-semibold tracking-widest text-[#C89E47] uppercase'>
+                    Bolts
+                  </span>
+                </motion.div>
+
+                {/* Card 3: Bottom-Left (Brackets) */}
+                <motion.div
+                  animate={{ y: [0, -15, 0] }}
+                  transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+                  className='absolute bottom-4 left-2 sm:left-6 w-44 sm:w-48 bg-[#141311]/60 backdrop-blur-md border border-[#C89E47]/30 rounded-2xl p-4 flex flex-col items-center justify-center shadow-2xl hover:border-[#C89E47] transition-colors duration-300 z-10 group'
+                >
+                  <div className='relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-3'>
+                    <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.15)_0%,transparent_70%)] rounded-full pointer-events-none' />
+                    <img
+                      src='/bracket-placeholder.png'
+                      alt='Brackets'
+                      onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = '/bracket-placeholder.svg'
+                      }}
+                      className='relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain filter drop-shadow-[0_4px_12px_rgba(200,158,71,0.25)] group-hover:scale-105 transition-transform duration-300'
+                    />
+                  </div>
+                  <span className='font-display text-xs sm:text-sm font-semibold tracking-widest text-[#C89E47] uppercase'>
+                    Brackets
+                  </span>
+                </motion.div>
               </div>
             </div>
 
@@ -408,11 +450,11 @@ const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className='px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-28'>
-        <div className='max-w-6xl mx-auto relative overflow-hidden bg-gradient-to-b from-white/5 via-[#141311]/80 to-black backdrop-blur-xl border border-[#C89E47]/30 rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] p-6 sm:p-10 md:p-14 lg:p-20 text-center shadow-[0_0_50px_rgba(200,158,71,0.15)]'>
+      <section className='px-4 sm:px-6 lg:px-8 py-20 md:py-32'>
+        <div className='max-w-6xl mx-auto relative overflow-hidden bg-gradient-to-b from-white/5 via-[#181818]/70 to-black backdrop-blur-xl border border-[#d97706]/30 rounded-3xl md:rounded-[2.5rem] p-8 sm:p-14 md:p-20 text-center shadow-[0_0_50px_rgba(217,119,6,0.15)]'>
           <div className='ambient-glow pointer-events-none absolute inset-x-1/4 top-0 h-44 opacity-75' />
 
-          <span className='relative z-10 text-xs font-semibold tracking-widest uppercase text-[#C89E47] mb-3 sm:mb-4 block'>
+          <span className='relative z-10 text-xs font-semibold tracking-widest uppercase text-[#d97706] mb-4 block'>
             Custom Specifications & International Supply
           </span>
 

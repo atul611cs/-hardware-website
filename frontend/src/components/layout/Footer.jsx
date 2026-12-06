@@ -21,7 +21,7 @@ const Footer = () => {
                 <span className='text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#C89E47] font-semibold leading-none mt-0.5'>ESTD 1980</span>
               </div>
             </div>
-            <p className='text-sm leading-relaxed text-[#A39A8A]'>
+            <p className='text-sm leading-relaxed mb-6 text-[#9CA3AF]'>
               Manufacturers of premium architectural hardware,
               gate hardware, and aluminium fittings. Proudly made in India.
             </p>
@@ -52,8 +52,8 @@ const Footer = () => {
             <h4 className='text-[#F5F0E6] text-xs font-semibold tracking-[0.18em] uppercase mb-5'>Get in Touch</h4>
             <ul className='space-y-3 text-sm'>
               <li className='flex gap-2'>
-                <span className='shrink-0 text-[#C89E47] font-semibold'>Loc:</span>
-                <span>B-3 Industrial Estate, Near Exhibition Ground, Aligarh</span>
+                <span className='shrink-0 text-[#d97706] font-semibold'>Loc:</span>
+                <span>123 Industrial Area, Aligarh, UP 202001, India</span>
               </li>
               <li className='flex gap-2'>
                 <span className='shrink-0 text-[#C89E47] font-semibold'>Email:</span>
@@ -62,9 +62,9 @@ const Footer = () => {
             </ul>
 
             {/* Glassmorphism Embedded Google Map */}
-            <div className='w-full h-44 mt-4 rounded-2xl overflow-hidden border border-[#C89E47]/30 bg-white/5 backdrop-blur-md group hover:border-[#C89E47] hover:shadow-[0_0_15px_rgba(200,158,71,0.15)] transition-all duration-300'>
+            <div className='w-full h-44 mt-4 rounded-2xl overflow-hidden border border-[#d97706]/30 bg-white/5 backdrop-blur-md group hover:border-[#d97706] hover:shadow-[0_0_15px_rgba(217,119,6,0.15)] transition-all duration-300'>
               <iframe
-                src='https://maps.google.com/maps?q=B-3+Industrial+Estate,+Near+Exhibition+Ground,+Aligarh,+Uttar+Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed'
+                src='https://maps.google.com/maps?q=123+Industrial+Area,+Aligarh,+Uttar+Pradesh+202001&t=&z=13&ie=UTF8&iwloc=&output=embed'
                 className='w-full h-full border-0 grayscale-[20%] invert-[90%] hue-rotate-[180deg] contrast-[85%]'
                 loading='lazy'
                 referrerPolicy='no-referrer-when-downgrade'
