@@ -53,7 +53,7 @@ const Footer = () => {
             <ul className='space-y-3 text-sm'>
               <li className='flex gap-2'>
                 <span className='shrink-0 text-[#d97706] font-semibold'>Loc:</span>
-                <span>123 Industrial Area, Aligarh, UP 202001, India</span>
+                <span>B3 Industrial Area, Aligarh, Uttar Pradesh 202001, India</span>
               </li>
               <li className='flex gap-2'>
                 <span className='shrink-0 text-[#C89E47] font-semibold'>Email:</span>
@@ -64,7 +64,7 @@ const Footer = () => {
             {/* Glassmorphism Embedded Google Map */}
             <div className='w-full h-44 mt-4 rounded-2xl overflow-hidden border border-[#d97706]/30 bg-white/5 backdrop-blur-md group hover:border-[#d97706] hover:shadow-[0_0_15px_rgba(217,119,6,0.15)] transition-all duration-300'>
               <iframe
-                src='https://maps.google.com/maps?q=123+Industrial+Area,+Aligarh,+Uttar+Pradesh+202001&t=&z=13&ie=UTF8&iwloc=&output=embed'
+                src='https://maps.google.com/maps?q=B3+Industrial+Area,+Aligarh,+Uttar+Pradesh+202001,+India&t=&z=14&ie=UTF8&iwloc=&output=embed'
                 className='w-full h-full border-0 grayscale-[20%] invert-[90%] hue-rotate-[180deg] contrast-[85%]'
                 loading='lazy'
                 referrerPolicy='no-referrer-when-downgrade'

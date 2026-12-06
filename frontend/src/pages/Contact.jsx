@@ -163,11 +163,11 @@ const Contact = () => {
               <ul className='space-y-4 text-sm text-[#9CA3AF]'>
                 <li className='flex items-start gap-3.5'>
                   <span className='text-[#d97706] font-semibold shrink-0'>Loc:</span>
-                  <span className='leading-relaxed'>123 Industrial Area, Aligarh, Uttar Pradesh 202001, India</span>
+                  <span className='leading-relaxed'>B3 Industrial Area, Aligarh, Uttar Pradesh 202001, India</span>
                 </li>
                 <li className='flex items-center gap-3.5'>
                   <span className='text-[#d97706] font-semibold shrink-0'>Email:</span>
-                  <a href='mailto:info@hardware.com' className='hover:text-[#d97706] transition-colors duration-300'>info@hardware.com</a>
+                  <a href='mailto:contactbalaji03@gmail.com' className='hover:text-[#d97706] transition-colors duration-300'>contactbalaji03@gmail.com</a>
                 </li>
               </ul>
             </div>
