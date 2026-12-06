@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { getProducts, createProduct, updateProduct, deleteProduct, uploadProductImage } from '../../api/products.js'
+import { getProducts, createProduct, updateProduct, deleteProduct, uploadProductImage, deleteProductImage } from '../../api/products.js'
 import { getCategories } from '../../api/categories.js'
 
 const emptyForm = {
@@ -22,6 +22,7 @@ const AdminProducts = () => {
   const [form, setForm] = useState(emptyForm)
   const [error, setError] = useState('')
   const [uploadingId, setUploadingId] = useState(null)
+  const [deletingImageId, setDeletingImageId] = useState(null)
   const [editingId, setEditingId] = useState(null)
   const fileInputRef = useRef(null)
   const [activeUploadProductId, setActiveUploadProductId] = useState(null)
@@ -66,6 +67,7 @@ const AdminProducts = () => {
 
   const products = productsData?.data || []
   const categories = categoriesData?.data || []
+  const editingProduct = editingId ? products.find((p) => p.id === editingId) : null
 
   const handleChange = (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -156,8 +158,22 @@ const AdminProducts = () => {
     }
   }
 
+  const handleDeleteImage = async (productId, imageId) => {
+    if (!window.confirm('Delete this image? This cannot be undone.')) return
+
+    setDeletingImageId(imageId)
+    try {
+      await deleteProductImage(productId, imageId)
+      queryClient.invalidateQueries(['admin-products'])
+    } catch (_err) {
+      alert('Failed to delete image. Please try again.')
+    } finally {
+      setDeletingImageId(null)
+    }
+  }
+
   return (
-    <div className='min-h-screen bg-gray-50'>
+    <div className='min-h-screen bg-gray-50 text-gray-900 admin-page'>
       {/* Hidden file input */}
       <input
         type='file'
@@ -466,6 +482,50 @@ const AdminProducts = () => {
                 <textarea name='description' value={form.description} onChange={handleChange} rows={4} className='w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gray-400 resize-none' placeholder='Product description...' />
               </div>
 
+              {/* 8. Product Images (when editing) */}
+              {editingProduct && (
+                <div className='border border-gray-200 rounded-lg p-4 bg-gray-50'>
+                  <div className='flex items-center justify-between mb-3'>
+                    <label className='block text-sm font-medium text-gray-700'>
+                      Product Images ({editingProduct.images?.length || 0})
+                    </label>
+                    <button
+                      type='button'
+                      onClick={() => handleUploadClick(editingProduct.id)}
+                      disabled={uploadingId === editingProduct.id}
+                      className='text-xs bg-white border border-gray-300 px-3 py-1 rounded shadow-sm hover:bg-gray-50 text-gray-700 font-medium disabled:opacity-50'
+                    >
+                      {uploadingId === editingProduct.id ? 'Uploading...' : '+ Upload Image'}
+                    </button>
+                  </div>
+                  {editingProduct.images?.length > 0 ? (
+                    <div className='flex flex-wrap gap-3'>
+                      {editingProduct.images.map((img, idx) => (
+                        <div key={img.id} className='relative w-24 h-24 bg-white border border-gray-200 rounded-lg overflow-hidden group'>
+                          <img src={img.url} alt={`${editingProduct.name} ${idx + 1}`} className='w-full h-full object-contain p-1' />
+                          {idx === 0 && (
+                            <span className='absolute bottom-1 left-1 bg-gray-900/80 text-white text-[10px] px-1.5 py-0.5 rounded'>
+                              Main
+                            </span>
+                          )}
+                          <button
+                            type='button'
+                            onClick={() => handleDeleteImage(editingProduct.id, img.id)}
+                            disabled={deletingImageId === img.id}
+                            className='absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center hover:bg-red-700 transition disabled:opacity-50'
+                            title='Delete image'
+                          >
+                            {deletingImageId === img.id ? '…' : '✕'}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className='text-xs text-gray-500'>No images uploaded yet.</p>
+                  )}
+                </div>
+              )}
+
               {error && <p className='text-sm text-red-500'>{error}</p>}
 
               <button type='submit' disabled={createMutation.isPending || updateMutation.isPending} className='px-6 py-2 bg-gray-900 text-white text-sm rounded-lg hover:bg-gray-700 transition disabled:opacity-50'>
@@ -533,6 +593,23 @@ const AdminProducts = () => {
                       <button onClick={() => handleUploadClick(product.id)} disabled={uploadingId === product.id} className='text-xs text-blue-400 hover:text-blue-600 transition disabled:opacity-50'>
                         {uploadingId === product.id ? 'Uploading...' : 'Upload Image'}
                       </button>
+                      {product.images?.length === 1 && (
+                        <button
+                          onClick={() => handleDeleteImage(product.id, product.images[0].id)}
+                          disabled={deletingImageId === product.images[0].id}
+                          className='text-xs text-amber-600 hover:text-amber-700 transition disabled:opacity-50'
+                        >
+                          {deletingImageId === product.images[0].id ? 'Removing...' : 'Remove Image'}
+                        </button>
+                      )}
+                      {product.images?.length > 1 && (
+                        <button
+                          onClick={() => handleEdit(product)}
+                          className='text-xs text-amber-600 hover:text-amber-700 transition'
+                        >
+                          Images ({product.images.length})
+                        </button>
+                      )}
                       <button onClick={() => handleDelete(product.id, product.name)} className='text-xs text-red-400 hover:text-red-600 transition'>Delete</button>
                     </div>
                   </td>

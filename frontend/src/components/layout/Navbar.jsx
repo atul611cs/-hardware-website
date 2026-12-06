@@ -6,7 +6,7 @@ import { getProducts } from '../../api/products.js'
 import { getCategories } from '../../api/categories.js'
 import logo from '../../assets/logo.png'
 
-import { getCategories } from '../../api/categories.js'
+const MotionDiv = motion.div
 
 const Navbar = () => {
   const navigate = useNavigate()
@@ -15,6 +15,7 @@ const Navbar = () => {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [mobileCategoryOpen, setMobileCategoryOpen] = useState(false)
+  const [expandedCategorySlug, setExpandedCategorySlug] = useState(null)
   const searchRef = useRef(null)
 
   const { data: searchResults, isFetching } = useQuery({
@@ -31,7 +32,6 @@ const Navbar = () => {
   })
 
   const dbCategories = categoriesData?.data || []
-
   const results = searchResults?.data || []
 
   // Close mobile menu on route change
@@ -39,6 +39,7 @@ const Navbar = () => {
     setMobileOpen(false)
     setActiveDropdown(null)
     setMobileCategoryOpen(false)
+    setExpandedCategorySlug(null)
   }, [location.pathname])
 
   useEffect(() => {
@@ -74,32 +75,31 @@ const Navbar = () => {
           <div className='flex items-center justify-between h-[4.75rem] md:h-[5.25rem] gap-4'>
 
             {/* Brand Logo */}
-            <Link to='/' className='flex items-center gap-3.5 shrink-0 group'>
-              <div className='h-12 sm:h-14 md:h-16 flex items-center justify-center'>
+            <Link to='/' className='flex items-center gap-2 sm:gap-3 shrink-0 group max-w-[calc(100vw-72px)] sm:max-w-none'>
+              <div className='h-9 sm:h-11 lg:h-14 flex items-center justify-center shrink-0'>
                 <img
                   src={logo}
-                  alt='Balaji Hardware'
-                  className='h-11 sm:h-14 md:h-15 w-auto object-contain drop-shadow-[0_0_15px_rgba(200,158,71,0.4)] group-hover:scale-105 transition-transform duration-500 ease-out'
+                  alt='Balaji Founders & Engineers'
+                  className='h-8 sm:h-10 lg:h-[52px] w-auto object-contain drop-shadow-[0_0_15px_rgba(200,158,71,0.4)] group-hover:scale-105 transition-transform duration-500 ease-out'
                 />
               </div>
-              <div className='flex flex-col'>
-                <span className='font-display font-bold text-[#F5F0E6] text-xl sm:text-2xl tracking-tight leading-tight group-hover:text-white transition-colors duration-300'>
-                  Balaji
+              <div className='flex flex-col min-w-0'>
+                <span className='font-display font-bold text-[13px] sm:text-base md:text-lg lg:text-xl xl:text-2xl tracking-wide text-[#F5F0E6] leading-tight group-hover:text-white transition-colors duration-300'>
+                  Balaji Founders & Engineers
                 </span>
-                <span className='text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#C89E47] font-semibold leading-none mt-0.5'>
-                  Hardware • Estd 1980
+                <span className='text-[9px] sm:text-[10px] lg:text-[11px] uppercase tracking-[0.22em] text-[#C89E47] font-semibold leading-none mt-0.5'>
+                  ESTD 1980
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links (md: and above) */}
-            <nav className='hidden md:flex items-center justify-center gap-1 lg:gap-2'>
+            {/* Desktop Navigation Links (lg: and above) */}
+            <nav className='hidden lg:flex items-center justify-center gap-0.5 xl:gap-2'>
               {/* Home Link */}
               <NavLink
                 to='/'
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${
-                    isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
                   }`
                 }
               >
@@ -107,9 +107,8 @@ const Navbar = () => {
                   <>
                     <span>Home</span>
                     <span
-                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${
-                        isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
-                      }`}
+                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
                     />
                   </>
                 )}
@@ -124,8 +123,7 @@ const Navbar = () => {
                 <NavLink
                   to='/products'
                   className={({ isActive }) =>
-                    `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 flex items-center gap-1.5 ${
-                      isActive || activeDropdown === 'products' ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                    `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 flex items-center gap-1.5 ${isActive || activeDropdown === 'products' ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
                     }`
                   }
                 >
@@ -133,9 +131,8 @@ const Navbar = () => {
                     <>
                       <span>Products</span>
                       <svg
-                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                          activeDropdown === 'products' ? 'rotate-180 text-[#C89E47]' : 'group-hover:rotate-180'
-                        }`}
+                        className={`w-3.5 h-3.5 transition-transform duration-300 ${activeDropdown === 'products' ? 'rotate-180 text-[#C89E47]' : 'group-hover:rotate-180'
+                          }`}
                         fill='none'
                         stroke='currentColor'
                         viewBox='0 0 24 24'
@@ -143,70 +140,248 @@ const Navbar = () => {
                         <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
                       </svg>
                       <span
-                        className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${
-                          isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
-                        }`}
+                        className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                          }`}
                       />
                     </>
                   )}
                 </NavLink>
 
-              <AnimatePresence>
-                {activeDropdown === 'products' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 5, scale: 0.98 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className='absolute top-full -right-20 w-[850px] bg-white/95 backdrop-blur-xl border border-gray-100 rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-6 z-50 mt-4 origin-top'
-                  >
-                    {/* Decorative Pointer */}
-                    <div className='absolute -top-2 left-1/4 w-4 h-4 bg-white border-l border-t border-gray-100 transform rotate-45 -translate-x-1/2'></div>
-                    
-                    <div className='grid grid-cols-3 gap-6 relative z-10'>
-                      {dbCategories.map((cat) => (
-                        <div key={cat.slug} className='flex flex-col'>
-                          <Link
-                            to={`/category/${cat.slug}`}
-                            className='text-base font-bold text-gray-900 hover:text-blue-600 transition block mb-2 border-b border-gray-100/80 pb-2 group flex items-center justify-between'
-                            onClick={() => setActiveDropdown(null)}
-                          >
-                            <span>{cat.name}</span>
-                            <svg className='w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-600' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 5l7 7-7 7' />
-                            </svg>
-                          </Link>
-                          <ul className='space-y-1 flex-1'>
-                            {cat.children?.map((sub) => (
-                              <li key={sub.slug}>
-                                <Link
-                                  to={`/category/${sub.slug}`}
-                                  className='text-[14px] text-gray-500 hover:text-gray-900 hover:translate-x-1 transition-all block'
-                                  onClick={() => setActiveDropdown(null)}
+                {/* Centered Mega-Menu Dropdown */}
+                <AnimatePresence>
+                  {activeDropdown === 'products' && (
+                    <div className='absolute top-full left-1/2 -translate-x-1/2 mt-4 z-50 pointer-events-auto'>
+                      <MotionDiv
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className='relative w-[min(840px,calc(100vw-3rem))] rounded-3xl p-7 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_30px_rgba(200,158,71,0.15)] bg-[#141311]/95 backdrop-blur-xl border border-[#C89E47]/30'
+                      >
+                        {/* Invisible hover bridge */}
+                        <div className='absolute -top-4 left-0 right-0 h-4 bg-transparent' />
+
+                        {/* Upward Arrow pointing directly at Products */}
+                        <div className='absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#141311] border-l border-t border-[#C89E47]/30 rotate-45 pointer-events-none' />
+
+                        <div className='grid grid-cols-3 gap-8 relative z-10'>
+                          {dbCategories.map((cat) => (
+                            <div key={cat.slug} className='flex flex-col'>
+                              <Link
+                                to={`/category/${cat.slug}`}
+                                className='text-sm font-semibold font-display text-[#F5F0E6] hover:text-[#C89E47] transition-colors duration-300 block mb-3 border-b border-white/10 pb-2.5 group/cat flex items-center justify-between'
+                                onClick={() => setActiveDropdown(null)}
+                              >
+                                <span>{cat.name}</span>
+                                <svg
+                                  className='w-4 h-4 opacity-0 -translate-x-2 group-hover/cat:opacity-100 group-hover/cat:translate-x-0 transition-all duration-300 text-[#C89E47]'
+                                  fill='none'
+                                  stroke='currentColor'
+                                  viewBox='0 0 24 24'
                                 >
-                                  {sub.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
+                                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 5l7 7-7 7' />
+                                </svg>
+                              </Link>
+                              <ul className='space-y-2 flex-1'>
+                                {cat.children?.map((sub) => (
+                                  <li key={sub.slug}>
+                                    <Link
+                                      to={`/category/${sub.slug}`}
+                                      className='text-xs text-[#A39A8A] hover:text-[#F5F0E6] hover:translate-x-1 transition-all duration-300 block py-0.5'
+                                      onClick={() => setActiveDropdown(null)}
+                                    >
+                                      {sub.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+
+                          <div className='col-span-3 pt-4 mt-2 border-t border-white/10 flex items-center justify-between'>
+                            <span className='text-xs text-[#A39A8A] tracking-wide'>
+                              Crafted for architectural precision and endurance
+                            </span>
+                            <Link
+                              to='/products'
+                              className='px-5 py-2 bg-white/5 hover:bg-[#C89E47]/15 hover:border-[#C89E47]/50 border border-white/10 text-xs font-medium text-[#F5F0E6] hover:text-white rounded-full transition-all duration-300 flex items-center gap-2 group/btn shadow-[0_0_15px_rgba(0,0,0,0.5)]'
+                              onClick={() => setActiveDropdown(null)}
+                            >
+                              <span>Browse full catalog</span>
+                              <svg
+                                className='w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform text-[#C89E47]'
+                                fill='none'
+                                stroke='currentColor'
+                                viewBox='0 0 24 24'
+                              >
+                                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M17 8l4 4m0 0l-4 4m4-4H3' />
+                              </svg>
+                            </Link>
+                          </div>
                         </div>
-                      ))}
-                      <div className='col-span-3 pt-4 mt-1 border-t border-gray-100/80 flex justify-end'>
-                        <Link to='/products' className='px-6 py-2 bg-gray-50 hover:bg-gray-100 text-sm font-semibold text-gray-900 rounded-xl transition flex items-center gap-2 group'>
-                          View all products
-                          <svg className='w-4 h-4 transform group-hover:translate-x-1 transition-transform' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M17 8l4 4m0 0l-4 4m4-4H3' />
-                          </svg>
-                        </Link>
-                      </div>
+                      </MotionDiv>
                     </div>
-                  </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* About Link */}
+              <NavLink
+                to='/about'
+                className={({ isActive }) =>
+                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>About</span>
+                    <span
+                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
+                    />
+                  </>
                 )}
-              </AnimatePresence>
+              </NavLink>
+
+              {/* Contact Link */}
+              <NavLink
+                to='/contact'
+                className={({ isActive }) =>
+                  `relative px-3.5 py-2 text-sm font-medium tracking-wide transition-colors duration-300 group ${isActive ? 'text-[#C89E47]' : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>Contact</span>
+                    <span
+                      className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C89E47] transition-transform duration-300 ease-out origin-left ${isActive ? 'scale-x-100 shadow-[0_0_8px_rgba(200,158,71,0.8)]' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
+                    />
+                  </>
+                )}
+              </NavLink>
+            </nav>
+
+            {/* Desktop Actions (Search & Quote CTA - lg: and above) */}
+            <div className='hidden lg:flex items-center gap-3 shrink-0'>
+              {/* Desktop Elongated Search Bar */}
+              <div ref={searchRef} className="relative group hidden lg:block">
+                <form onSubmit={handleSearchSubmit}>
+                  <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                    <svg
+                      className="w-4 h-4 text-[#A39A8A] group-focus-within:text-[#C89E47] transition-colors duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                  </div>
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search here..."
+                    className="block w-48 xl:w-64 2xl:w-72 p-2 pl-10 pr-8 text-sm text-[#F5F0E6] bg-[#141311]/60 backdrop-blur-md border border-[#C89E47]/30 rounded-full focus:ring-1 focus:ring-[#C89E47] focus:border-[#C89E47] outline-none transition-all duration-300 placeholder-[#A39A8A]"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-[#A39A8A] hover:text-[#F5F0E6] transition-colors"
+                      aria-label="Clear search"
+                    >
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  )}
+                </form>
+
+                {/* Search Results Dropdown */}
+                {searchQuery.length > 1 && (
+                  <div className='absolute top-full right-0 mt-3 w-80 glass-panel rounded-2xl overflow-hidden z-50 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_24px_rgba(200,158,71,0.15)] border border-[#C89E47]/30 bg-[#141311]/95 backdrop-blur-2xl'>
+                    {isFetching ? (
+                      <div className='p-5 text-xs text-[#A39A8A] text-center flex items-center justify-center gap-2'>
+                        <div className='w-3.5 h-3.5 border-2 border-[#C89E47] border-t-transparent rounded-full animate-spin'></div>
+                        Searching catalog...
+                      </div>
+                    ) : results.length === 0 ? (
+                      <div className='p-5 text-xs text-[#A39A8A] text-center'>
+                        No hardware found for "{searchQuery}"
+                      </div>
+                    ) : (
+                      <>
+                        <div className='px-4 py-2.5 border-b border-white/10 bg-white/5'>
+                          <p className='text-[11px] font-medium text-[#A39A8A] uppercase tracking-wider'>
+                            {results.length} results for "{searchQuery}"
+                          </p>
+                        </div>
+                        <div className='divide-y divide-white/5 max-h-72 overflow-y-auto'>
+                          {results.map((product) => (
+                            <button
+                              key={product.id}
+                              onClick={() => handleResultClick(product.slug)}
+                              className='w-full flex items-center gap-3 px-4 py-3 hover:bg-[#C89E47]/10 transition-colors duration-200 text-left group'
+                            >
+                              <div className='w-11 h-11 bg-black/70 border border-white/10 rounded-lg overflow-hidden shrink-0 flex items-center justify-center relative group-hover:border-[#C89E47]/50'>
+                                <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.35)_0%,rgba(200,158,71,0.05)_40%,transparent_70%)] z-0'></div>
+                                {product.images?.[0] ? (
+                                  <img
+                                    src={product.images[0].url}
+                                    alt={product.name}
+                                    className='w-full h-full object-contain relative z-10 p-1 drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-300'
+                                  />
+                                ) : (
+                                  <span className='text-[#A39A8A] text-[10px] relative z-10 font-bold'>HW</span>
+                                )}
+                              </div>
+                              <div className='min-w-0 flex-1'>
+                                <p className='text-xs font-semibold text-[#F5F0E6] truncate group-hover:text-[#C89E47] transition-colors'>
+                                  {product.name}
+                                </p>
+                                <p className='text-[11px] text-[#A39A8A] truncate'>
+                                  {product.category?.name} {product.sku && `· ${product.sku}`}
+                                </p>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                        <div className='p-2.5 border-t border-white/10 bg-white/5 text-center'>
+                          <button
+                            onClick={handleSearchSubmit}
+                            className='text-xs font-medium text-[#C89E47] hover:text-white transition-colors duration-300 flex items-center justify-center gap-1.5 w-full'
+                          >
+                            <span>View all results</span>
+                            <svg className='w-3 h-3' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M14 5l7 7m0 0l-7 7m7-7H3' />
+                            </svg>
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Get a Quote Button */}
+              <Link
+                to='/contact'
+                className='btn-primary !px-5 !py-2 text-xs font-semibold tracking-wider uppercase hover:scale-[1.03] transition-all duration-500 ease-out'
+              >
+                Get a Quote
+              </Link>
             </div>
 
-            {/* Mobile Hamburger Button (visible only on md:hidden) */}
-            <div className='flex items-center gap-2 md:hidden'>
+            {/* Mobile & Tablet Hamburger Button (visible below lg:) */}
+            <div className='flex items-center gap-2 lg:hidden'>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className='p-2.5 rounded-xl bg-[#141311]/60 border border-[#C89E47]/30 text-[#A39A8A] hover:text-[#C89E47] hover:border-[#C89E47] transition-all duration-300'
@@ -225,7 +400,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Menu Drawer / Dropdown (Obsidian & Brushed Brass aesthetic) */}
+        {/* Mobile & Tablet Menu Drawer / Dropdown (Obsidian & Brushed Brass aesthetic) */}
         <AnimatePresence>
           {mobileOpen && (
             <MotionDiv
@@ -233,10 +408,10 @@ const Navbar = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className='md:hidden overflow-hidden bg-[#141311]/95 backdrop-blur-xl border-b border-[#C89E47]/30 absolute top-full left-0 w-full flex flex-col p-4 z-50 shadow-[0_20px_50px_rgba(0,0,0,0.9)]'
+              className='lg:hidden overflow-hidden bg-[#141311]/95 backdrop-blur-xl border-b border-[#C89E47]/30 absolute top-full left-0 w-full flex flex-col p-4 z-50 shadow-[0_20px_50px_rgba(0,0,0,0.9)]'
             >
               <div className='space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto pb-4'>
-                
+
                 {/* Full-width Search Bar inside Mobile Drawer */}
                 <form onSubmit={handleSearchSubmit} className='relative flex items-center'>
                   <div className='absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none'>
@@ -290,10 +465,9 @@ const Navbar = () => {
                   <NavLink
                     to='/'
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
-                        isActive
-                          ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
-                          : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${isActive
+                        ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
+                        : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
                       }`
                     }
                     onClick={() => setMobileOpen(false)}
@@ -301,40 +475,38 @@ const Navbar = () => {
                     Home
                   </NavLink>
 
-                  {/* Products Clickable Accordion (Stacked cleanly without overlapping) */}
+                  {/* Products Nested Accordion (Main categories first, expand subcategories on tap) */}
                   <div className='rounded-xl overflow-hidden border border-white/5 bg-white/[0.02]'>
-                    <div className='flex items-center justify-between py-2.5 px-3.5 text-sm font-medium tracking-wide text-[#F5F0E6]'>
-                      <NavLink
-                        to='/products'
-                        className={({ isActive }) =>
-                          `flex-1 transition-colors ${isActive ? 'text-[#C89E47] font-semibold' : 'hover:text-[#C89E47]'}`
-                        }
-                        onClick={() => setMobileOpen(false)}
+                    <button
+                      type='button'
+                      onClick={() => {
+                        setMobileCategoryOpen((prev) => !prev)
+                        if (mobileCategoryOpen) setExpandedCategorySlug(null)
+                      }}
+                      className={`w-full flex items-center justify-between py-2.5 px-3.5 text-sm font-medium tracking-wide transition-colors ${
+                        location.pathname.startsWith('/products') || location.pathname.startsWith('/category')
+                          ? 'text-[#C89E47] font-semibold'
+                          : 'text-[#F5F0E6] hover:text-[#C89E47]'
+                      }`}
+                      aria-expanded={mobileCategoryOpen}
+                      aria-label='Toggle Products Categories'
+                    >
+                      <span>Products</span>
+                      <svg
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          mobileCategoryOpen ? 'rotate-180 text-[#C89E47]' : 'text-[#A39A8A]'
+                        }`}
+                        fill='none'
+                        stroke='currentColor'
+                        viewBox='0 0 24 24'
                       >
-                        Products
-                      </NavLink>
-                      <button
-                        type='button'
-                        onClick={() => setMobileCategoryOpen(!mobileCategoryOpen)}
-                        className='p-1.5 rounded-lg text-[#A39A8A] hover:text-[#C89E47] hover:bg-white/5 transition-colors'
-                        aria-label='Toggle Products Categories'
-                      >
-                        <svg
-                          className={`w-4 h-4 transition-transform duration-300 ${
-                            mobileCategoryOpen ? 'rotate-180 text-[#C89E47]' : ''
-                          }`}
-                          fill='none'
-                          stroke='currentColor'
-                          viewBox='0 0 24 24'
-                        >
-                          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
-                        </svg>
-                      </button>
-                    </div>
+                        <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
+                      </svg>
+                    </button>
 
-                    {/* Collapsible Category List */}
+                    {/* Collapsible Main Category List */}
                     {mobileCategoryOpen && (
-                      <div className='pl-4 pr-3 pb-3 pt-1 space-y-2.5 border-t border-white/5'>
+                      <div className='px-3 pb-3 pt-1.5 space-y-1.5 border-t border-white/5'>
                         <Link
                           to='/products'
                           className='block py-1.5 px-2.5 text-xs font-semibold text-[#C89E47] hover:underline'
@@ -343,44 +515,86 @@ const Navbar = () => {
                           → View All Products Catalog
                         </Link>
 
-                        {dbCategories.map((cat) => (
-                          <div key={cat.slug} className='space-y-1 pl-1 border-l-2 border-[#C89E47]/30'>
-                            <NavLink
-                              to={`/category/${cat.slug}`}
-                              className={({ isActive }) =>
-                                `block py-1 px-2.5 rounded-lg text-xs font-medium transition-colors ${
-                                  isActive
-                                    ? 'text-[#C89E47] font-semibold bg-[#C89E47]/10'
-                                    : 'text-[#F5F0E6] hover:text-[#C89E47]'
-                                }`
-                              }
-                              onClick={() => setMobileOpen(false)}
-                            >
-                              {cat.name}
-                            </NavLink>
+                        {dbCategories.map((cat) => {
+                          const hasChildren = Boolean(cat.children && cat.children.length > 0)
+                          const isCatOpen = expandedCategorySlug === cat.slug
 
-                            {cat.children && cat.children.length > 0 && (
-                              <div className='pl-4 space-y-1'>
-                                {cat.children.map((sub) => (
+                          if (!hasChildren) {
+                            return (
+                              <NavLink
+                                key={cat.slug}
+                                to={`/category/${cat.slug}`}
+                                className={({ isActive }) =>
+                                  `block py-2 px-2.5 rounded-lg text-xs font-medium transition-colors ${
+                                    isActive
+                                      ? 'text-[#C89E47] font-semibold bg-[#C89E47]/10'
+                                      : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                                  }`
+                                }
+                                onClick={() => setMobileOpen(false)}
+                              >
+                                {cat.name}
+                              </NavLink>
+                            )
+                          }
+
+                          return (
+                            <div key={cat.slug} className='rounded-lg bg-white/[0.02] border border-white/5 overflow-hidden'>
+                              <button
+                                type='button'
+                                onClick={() => setExpandedCategorySlug(isCatOpen ? null : cat.slug)}
+                                className={`w-full flex items-center justify-between py-2 px-2.5 text-xs font-medium transition-colors ${
+                                  isCatOpen ? 'text-[#C89E47] bg-[#C89E47]/10' : 'text-[#F5F0E6] hover:text-[#C89E47]'
+                                }`}
+                                aria-expanded={isCatOpen}
+                              >
+                                <span>{cat.name}</span>
+                                <svg
+                                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                                    isCatOpen ? 'rotate-180 text-[#C89E47]' : 'text-[#A39A8A]'
+                                  }`}
+                                  fill='none'
+                                  stroke='currentColor'
+                                  viewBox='0 0 24 24'
+                                >
+                                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
+                                </svg>
+                              </button>
+
+                              {isCatOpen && (
+                                <div className='pl-3 pr-2 pb-2 pt-1 space-y-1 border-t border-white/5'>
                                   <NavLink
-                                    key={sub.slug}
-                                    to={`/category/${sub.slug}`}
+                                    to={`/category/${cat.slug}`}
                                     className={({ isActive }) =>
-                                      `block py-0.5 text-[11px] transition-colors ${
-                                        isActive
-                                          ? 'text-[#C89E47] font-medium'
-                                          : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                                      `block py-1 px-2 rounded text-[11px] font-semibold transition-colors ${
+                                        isActive ? 'text-[#C89E47]' : 'text-[#C89E47]/90 hover:text-[#EAC775]'
                                       }`
                                     }
                                     onClick={() => setMobileOpen(false)}
                                   >
-                                    • {sub.name}
+                                    View all {cat.name}
                                   </NavLink>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        ))}
+                                  {cat.children.map((sub) => (
+                                    <NavLink
+                                      key={sub.slug}
+                                      to={`/category/${sub.slug}`}
+                                      className={({ isActive }) =>
+                                        `block py-1 px-2 rounded text-[11px] transition-colors ${
+                                          isActive
+                                            ? 'text-[#C89E47] font-medium bg-[#C89E47]/10'
+                                            : 'text-[#A39A8A] hover:text-[#F5F0E6]'
+                                        }`
+                                      }
+                                      onClick={() => setMobileOpen(false)}
+                                    >
+                                      • {sub.name}
+                                    </NavLink>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
                       </div>
                     )}
                   </div>
@@ -389,10 +603,9 @@ const Navbar = () => {
                   <NavLink
                     to='/about'
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
-                        isActive
-                          ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
-                          : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${isActive
+                        ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
+                        : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
                       }`
                     }
                     onClick={() => setMobileOpen(false)}
@@ -404,10 +617,9 @@ const Navbar = () => {
                   <NavLink
                     to='/contact'
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${
-                        isActive
-                          ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
-                          : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
+                      `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium tracking-wide transition-all ${isActive
+                        ? 'bg-[#C89E47]/15 text-[#C89E47] border border-[#C89E47]/30'
+                        : 'text-[#F5F0E6] hover:text-[#C89E47] hover:bg-white/5'
                       }`
                     }
                     onClick={() => setMobileOpen(false)}
@@ -432,39 +644,7 @@ const Navbar = () => {
           )}
         </AnimatePresence>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className='md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2'>
-          <form onSubmit={handleSearchSubmit} className='flex gap-2 mb-3'>
-            <input
-              type='text'
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder='Search products...'
-              className='flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gray-400'
-            />
-            <button type='submit' className='px-3 py-2 bg-gray-900 text-white rounded-lg text-sm'>Go</button>
-          </form>
-
-          <Link to='/' className='block py-2 text-sm text-gray-700' onClick={() => setMobileOpen(false)}>Home</Link>
-          <Link to='/products' className='block py-2 text-sm text-gray-700' onClick={() => setMobileOpen(false)}>Products</Link>
-          {dbCategories.map((cat) => (
-            <Link
-              key={cat.slug}
-              to={`/category/${cat.slug}`}
-              className='block py-1 pl-4 text-xs text-gray-500'
-              onClick={() => setMobileOpen(false)}
-            >
-              {cat.name}
-            </Link>
-          ))}
-          <Link to='/about' className='block py-2 text-sm text-gray-700' onClick={() => setMobileOpen(false)}>About</Link>
-          <Link to='/contact' className='block py-2 text-sm text-gray-700' onClick={() => setMobileOpen(false)}>Contact</Link>
-          <Link to='/contact' className='block mt-2 px-4 py-2 bg-gray-900 text-white text-sm rounded-lg text-center' onClick={() => setMobileOpen(false)}>
-            Get a Quote
-          </Link>
-        </div>
-      )}
+      </div>
     </header>
   )
 }

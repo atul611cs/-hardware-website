@@ -9,6 +9,7 @@ export const getAllCategories = async (req, res) => {
         children: {
           include: {
             children: true,
+            _count: { select: { products: true } },
           },
         },
         _count: { select: { products: true } },
@@ -16,7 +17,21 @@ export const getAllCategories = async (req, res) => {
       orderBy: { order: "asc" },
     });
 
-    res.json({ success: true, data: categories });
+    const enriched = categories.map((cat) => {
+      const childCount = (cat.children || []).reduce(
+        (sum, child) => sum + (child._count?.products || 0),
+        0,
+      );
+      return {
+        ...cat,
+        _count: {
+          ...cat._count,
+          products: (cat._count?.products || 0) + childCount,
+        },
+      };
+    });
+
+    res.json({ success: true, data: enriched });
   } catch (error) {
     res.status(500).json({ success: false, message: "Server error" });
   }
@@ -28,13 +43,8 @@ export const getCategoryBySlug = async (req, res) => {
     const category = await prisma.category.findUnique({
       where: { slug: req.params.slug },
       include: {
+        parent: true,
         children: true,
-        products: {
-          where: { isActive: true },
-          include: {
-            images: { orderBy: { order: "asc" }, take: 1 },
-          },
-        },
       },
     });
 
@@ -44,7 +54,24 @@ export const getCategoryBySlug = async (req, res) => {
         .json({ success: false, message: "Category not found" });
     }
 
-    res.json({ success: true, data: category });
+    const categoryIds = [
+      category.id,
+      ...(category.children || []).map((child) => child.id),
+    ];
+
+    const products = await prisma.product.findMany({
+      where: {
+        isActive: true,
+        categoryId: { in: categoryIds },
+      },
+      include: {
+        category: true,
+        images: { orderBy: { order: "asc" }, take: 1 },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    res.json({ success: true, data: { ...category, products } });
   } catch (error) {
     res.status(500).json({ success: false, message: "Server error" });
   }

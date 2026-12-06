@@ -27,10 +27,10 @@ body {
 
 @layer components {
   .glass-panel {
-    background: rgba(30, 30, 30, 0.45);
+    background: rgba(20, 19, 17, 0.7);
     backdrop-filter: blur(14px) saturate(180%);
     -webkit-backdrop-filter: blur(14px) saturate(180%);
-    border: 1px solid rgba(217, 119, 6, 0.3);
+    border: 1px solid rgba(200, 158, 71, 0.3);
     border-radius: 1rem;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -38,18 +38,18 @@ body {
   }
 
   .glass-nav {
-    background: rgba(18, 18, 18, 0.85);
+    background: rgba(10, 10, 10, 0.85);
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+    border-bottom: 1px solid rgba(200, 158, 71, 0.25);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.05),
       0 8px 32px rgba(0, 0, 0, 0.5);
   }
 
   .glass-border {
-    border: 1px solid rgba(217, 119, 6, 0.3);
-    box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.1);
+    border: 1px solid rgba(200, 158, 71, 0.3);
+    box-shadow: inset 0 0 0 1px rgba(200, 158, 71, 0.1);
   }
 
   .noise-overlay {
@@ -68,54 +68,54 @@ body {
 
   .ambient-glow {
     background:
-      radial-gradient(ellipse 70% 55% at 50% 45%, rgba(217, 119, 6, 0.25) 0%, rgba(217, 119, 6, 0.06) 38%, transparent 70%),
-      radial-gradient(ellipse 50% 40% at 70% 60%, rgba(180, 83, 9, 0.15) 0%, transparent 62%),
-      radial-gradient(ellipse 40% 35% at 28% 70%, rgba(245, 158, 11, 0.12) 0%, transparent 60%);
+      radial-gradient(ellipse 70% 55% at 50% 45%, rgba(200, 158, 71, 0.22) 0%, rgba(200, 158, 71, 0.05) 38%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 70% 60%, rgba(168, 126, 39, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 40% 35% at 28% 70%, rgba(234, 199, 117, 0.1) 0%, transparent 60%);
     filter: blur(12px);
   }
 
   .mesh-studio {
     background:
-      radial-gradient(ellipse 80% 60% at 18% 20%, rgba(217, 119, 6, 0.15) 0%, transparent 55%),
-      radial-gradient(ellipse 55% 50% at 88% 12%, rgba(180, 83, 9, 0.12) 0%, transparent 50%),
-      radial-gradient(ellipse 70% 70% at 70% 85%, rgba(245, 158, 11, 0.1) 0%, transparent 58%),
-      #121212;
+      radial-gradient(ellipse 80% 60% at 18% 20%, rgba(200, 158, 71, 0.14) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 50% at 88% 12%, rgba(168, 126, 39, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse 70% 70% at 70% 85%, rgba(234, 199, 117, 0.08) 0%, transparent 58%),
+      #0a0a0a;
   }
 
   .bento-cell {
     @apply relative overflow-hidden rounded-2xl p-7 md:p-8 bg-white/5 backdrop-blur-md transition-all duration-300;
-    border: 1px solid rgba(217, 119, 6, 0.3);
+    border: 1px solid rgba(200, 158, 71, 0.3);
     box-shadow:
       0 10px 30px rgba(0, 0, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .bento-cell:hover {
-    border-color: #d97706;
-    box-shadow: 0 0 24px rgba(217, 119, 6, 0.15);
+    border-color: #C89E47;
+    box-shadow: 0 0 24px rgba(200, 158, 71, 0.15);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium tracking-wide text-white bg-[#d97706] hover:bg-[#b45309] transition-all duration-300 ease-premium;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-bold tracking-wide text-[#0A0A0A] bg-gradient-to-b from-[#C89E47] to-[#A87E27] border border-[#EAC775]/50 transition-all duration-300 ease-premium;
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.2) inset,
-      0 0 20px rgba(217, 119, 6, 0.35);
+      0 1px 0 rgba(255, 255, 255, 0.25) inset,
+      0 0 20px rgba(200, 158, 71, 0.3);
   }
 
   .btn-primary:hover {
     transform: scale(1.03);
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.25) inset,
-      0 0 30px rgba(217, 119, 6, 0.55);
+      0 1px 0 rgba(255, 255, 255, 0.3) inset,
+      0 0 30px rgba(200, 158, 71, 0.5);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium tracking-wide border border-[#d97706]/40 text-[#F3F4F6] hover:text-white hover:border-[#d97706] transition-all duration-300 ease-premium bg-white/5 backdrop-blur-md;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium tracking-wide border border-[#C89E47]/40 text-[#F5F0E6] hover:text-white hover:border-[#C89E47] transition-all duration-300 ease-premium bg-white/5 backdrop-blur-md;
   }
 
   .btn-ghost:hover {
     transform: scale(1.03);
-    box-shadow: 0 0 20px rgba(217, 119, 6, 0.25);
+    box-shadow: 0 0 20px rgba(200, 158, 71, 0.25);
   }
 
   .btn-light {
@@ -133,36 +133,66 @@ body {
 
   .field-float input,
   .field-float textarea {
-    @apply w-full bg-white/5 border-0 border-b border-[#d97706]/30 pt-5 pb-2 px-3 text-sm text-[#F3F4F6] placeholder-transparent outline-none transition-all duration-300 rounded-t-lg;
+    @apply w-full bg-white/5 border-0 border-b border-[#C89E47]/30 pt-5 pb-2 px-3 text-sm text-[#F5F0E6] placeholder-transparent outline-none transition-all duration-300 rounded-t-lg;
   }
 
   .field-float input:focus,
   .field-float textarea:focus {
-    border-color: #d97706;
-    box-shadow: 0 1px 0 0 #d97706, 0 0 16px rgba(217, 119, 6, 0.2);
+    border-color: #C89E47;
+    box-shadow: 0 1px 0 0 #C89E47, 0 0 16px rgba(200, 158, 71, 0.2);
     background-color: rgba(255, 255, 255, 0.08);
   }
 
   .field-float label {
-    @apply absolute left-3 top-5 text-sm text-[#9CA3AF] pointer-events-none transition-all duration-300;
+    @apply absolute left-3 top-5 text-sm text-[#A39A8A] pointer-events-none transition-all duration-300;
   }
 
   .field-float input:focus+label,
   .field-float input:not(:placeholder-shown)+label,
   .field-float textarea:focus+label,
   .field-float textarea:not(:placeholder-shown)+label {
-    @apply top-1 text-[11px] tracking-[0.16em] uppercase text-[#d97706];
+    @apply top-1 text-[11px] tracking-[0.16em] uppercase text-[#C89E47];
   }
 
   .product-card {
     @apply relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-md transition-all duration-300 ease-premium;
-    border: 1px solid rgba(217, 119, 6, 0.3);
+    border: 1px solid rgba(200, 158, 71, 0.3);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   }
 
   .product-card:hover {
     transform: translateY(-4px);
-    border-color: #d97706;
-    box-shadow: 0 0 24px rgba(217, 119, 6, 0.15);
+    border-color: #C89E47;
+    box-shadow: 0 0 24px rgba(200, 158, 71, 0.15);
   }
 }
+
+/* Native select dropdown options styling */
+select option,
+select optgroup {
+  color: #111827;
+  background-color: #ffffff;
+}
+
+/* Admin Panel styles: ensure crisp dark text and white backgrounds for form controls */
+.admin-page {
+  color: #111827;
+}
+
+.admin-page input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+.admin-page select,
+.admin-page textarea {
+  color: #111827 !important;
+  background-color: #ffffff !important;
+}
+
+.admin-page select option,
+.admin-page select optgroup {
+  color: #111827 !important;
+  background-color: #ffffff !important;
+}
+
+.admin-page input::placeholder,
+.admin-page textarea::placeholder {
+  color: #9ca3af !important;
+}

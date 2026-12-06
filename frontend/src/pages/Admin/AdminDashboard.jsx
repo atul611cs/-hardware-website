@@ -34,15 +34,15 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className='min-h-screen bg-gray-50'>
+    <div className='min-h-screen bg-gray-50 text-gray-900 admin-page'>
       {/* Admin Navbar */}
       <header className='bg-white border-b border-gray-100'>
         <div className='max-w-7xl mx-auto px-4 py-4 flex items-center justify-between'>
           <div className='flex items-center gap-3'>
             <div className='h-8 w-auto flex items-center justify-center'>
-              <img src={logo} alt='Balaji Hardware' className='h-7 w-auto object-contain' />
+              <img src={logo} alt='Balaji Founders & Engineers' className='h-7 w-auto object-contain' />
             </div>
-            <span className='font-semibold text-gray-900'>Balaji Admin Panel</span>
+            <span className='font-semibold text-gray-900'>Balaji Founders & Engineers Admin Panel</span>
           </div>
           <div className='flex items-center gap-4'>
             <Link to='/' className='text-sm text-gray-500 hover:text-gray-900 transition'>View Site</Link>

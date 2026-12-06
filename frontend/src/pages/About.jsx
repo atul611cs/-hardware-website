@@ -134,6 +134,12 @@ const oemSteps = [
 ]
 
 const About = () => {
+  const [openFaq, setOpenFaq] = useState(0)
+
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index)
+  }
+
   return (
     <div className='bg-[#0A0A0A] text-[#F5F0E6] min-h-screen selection:bg-[#C89E47]/30 selection:text-white'>
 
@@ -503,6 +509,86 @@ const About = () => {
               className='btn-ghost px-9 py-4 text-xs font-semibold uppercase tracking-widest text-[#F5F0E6] border border-[#C89E47]/40 hover:border-[#C89E47] rounded-full bg-[#141311]/60 hover:bg-[#141311] transition-all duration-300'
             >
               View Products Catalog
+            </Link>
+          </div>
+
+          {/* Sleek Glassmorphic Accordion */}
+          <div className='space-y-3 sm:space-y-4'>
+            {faqItems.map((faq, index) => {
+              const isOpen = openFaq === index
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className={`rounded-2xl bg-[#141311]/60 backdrop-blur-md border transition-all duration-300 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.4)] ${isOpen ? 'border-[#C89E47] shadow-[0_0_25px_rgba(200,158,71,0.15)]' : 'border-[#C89E47]/30 hover:border-[#C89E47]/60'
+                    }`}
+                >
+                  <button
+                    type='button'
+                    onClick={() => toggleFaq(index)}
+                    className='w-full text-left p-4 sm:p-5 md:p-6 flex items-center justify-between gap-3 sm:gap-4 transition-colors focus:outline-none'
+                    aria-expanded={isOpen}
+                  >
+                    <span className='font-display font-bold text-sm sm:text-base md:text-lg text-[#C89E47] flex items-center gap-2.5 sm:gap-3'>
+                      <span className={`w-2 h-2 shrink-0 rounded-full transition-transform duration-300 ${isOpen ? 'bg-[#C89E47] scale-125' : 'bg-[#C89E47]/50'}`} />
+                      {faq.q}
+                    </span>
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      className='shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#C89E47]/10 border border-[#C89E47]/30 flex items-center justify-center text-[#C89E47]'
+                    >
+                      <svg className='w-3.5 h-3.5 sm:w-4 sm:h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                        <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
+                      </svg>
+                    </motion.div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <div className='px-4 pb-5 pt-1 sm:px-6 sm:pb-6 text-[#A39A8A] text-xs sm:text-sm md:text-base leading-relaxed border-t border-white/5 font-normal'>
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              )
+            })}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 6. Bottom Partnership CTA */}
+      <section className='py-12 md:py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-[#0A0A0A] via-[#141311]/80 to-[#0A0A0A]'>
+        <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,158,71,0.12)_0%,transparent_65%)]' />
+
+        <div className='max-w-5xl mx-auto text-center relative z-10'>
+          <span className='text-xs font-semibold uppercase tracking-[0.28em] text-[#C89E47] mb-3 sm:mb-4 block'>
+            Factory-Direct Engagement
+          </span>
+          <h2 className='font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#F5F0E6] tracking-tight leading-tight mb-4 sm:mb-5'>
+            Initiate Your Hardware Specification
+          </h2>
+          <p className='text-[#A39A8A] text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-7 sm:mb-9 leading-relaxed font-normal'>
+            Whether you require high-tonnage architectural hardware, customized OEM tooling, or batch sample approvals, our experienced engineering team is ready to deliver.
+          </p>
+          <div className='flex justify-center w-full'>
+            <Link
+              to='/contact'
+              className='w-full sm:w-auto inline-flex items-center justify-center btn-primary px-8 sm:px-9 py-3.5 sm:py-4 text-xs font-semibold uppercase tracking-widest text-[#0A0A0A] bg-[#C89E47] hover:bg-[#d6aa52] rounded-full shadow-[0_0_30px_rgba(200,158,71,0.4)] transition-all duration-300 hover:scale-105 font-bold text-center'
+            >
+              Request Technical Quotation
             </Link>
           </div>
         </div>

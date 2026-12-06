@@ -45,13 +45,13 @@ export const uploadProductImage = async (req, res) => {
 
 export const deleteProductImage = async (req, res) => {
   try {
-    const { imageId } = req.params;
+    const { productId, imageId } = req.params;
 
     const image = await prisma.image.findUnique({
       where: { id: imageId },
     });
 
-    if (!image) {
+    if (!image || image.productId !== productId) {
       return res
         .status(404)
         .json({ success: false, message: "Image not found" });

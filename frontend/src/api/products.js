@@ -33,3 +33,8 @@ export const uploadProductImage = async (productId, file) => {
   });
   return data;
 };
+
+export const deleteProductImage = async (productId, imageId) => {
+  const { data } = await api.delete(`/upload/product/${productId}/image/${imageId}`);
+  return data;
+};

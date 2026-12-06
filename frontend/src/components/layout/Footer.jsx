@@ -3,7 +3,7 @@ import logo from '../../assets/logo.png'
 
 const Footer = () => {
   return (
-    <footer className='bg-[#0a0a0a] text-[#9CA3AF] border-t border-[#d97706]/20'>
+    <footer className='bg-[#0a0a0a] text-[#A39A8A] border-t border-[#C89E47]/20'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20'>
         <div className='grid grid-cols-1 md:grid-cols-4 gap-12'>
 
@@ -12,57 +12,52 @@ const Footer = () => {
               <div className='h-14 sm:h-16 flex items-center justify-center'>
                 <img
                   src={logo}
-                  alt='Balaji Hardware'
-                  className='h-13 sm:h-15 w-auto object-contain drop-shadow-[0_0_15px_rgba(217,119,6,0.4)]'
+                  alt='Balaji Founders & Engineers'
+                  className='h-[52px] sm:h-[60px] w-auto object-contain drop-shadow-[0_0_15px_rgba(200,158,71,0.4)]'
                 />
               </div>
               <div className='flex flex-col'>
-                <span className='text-[#F3F4F6] font-display font-bold text-xl tracking-tight leading-tight'>Balaji</span>
-                <span className='text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#d97706] font-semibold leading-none mt-0.5'>Hardware • Estd 1980</span>
+                <span className='text-[#F5F0E6] font-display font-bold text-lg sm:text-xl tracking-tight leading-tight'>Balaji Founders & Engineers</span>
+                <span className='text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#C89E47] font-semibold leading-none mt-0.5'>ESTD 1980</span>
               </div>
             </div>
             <p className='text-sm leading-relaxed mb-6 text-[#9CA3AF]'>
               Manufacturers of premium architectural hardware,
               gate hardware, and aluminium fittings. Proudly made in India.
             </p>
-            <div className='flex gap-3'>
-              <a href='#' className='w-9 h-9 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-[#9CA3AF] hover:text-[#F3F4F6] hover:border-[#d97706] hover:bg-[#d97706]/20 hover:shadow-[0_0_12px_rgba(217,119,6,0.3)] transition-all duration-300'><span className='text-xs'>in</span></a>
-              <a href='#' className='w-9 h-9 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-[#9CA3AF] hover:text-[#F3F4F6] hover:border-[#d97706] hover:bg-[#d97706]/20 hover:shadow-[0_0_12px_rgba(217,119,6,0.3)] transition-all duration-300'><span className='text-xs'>ig</span></a>
-              <a href='#' className='w-9 h-9 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-[#9CA3AF] hover:text-[#F3F4F6] hover:border-[#d97706] hover:bg-[#d97706]/20 hover:shadow-[0_0_12px_rgba(217,119,6,0.3)] transition-all duration-300'><span className='text-xs'>fb</span></a>
-            </div>
           </div>
 
           <div>
-            <h4 className='text-white text-sm font-semibold mb-4'>Products</h4>
-            <ul className='space-y-2 text-sm'>
-              <li><Link to='/category/architectural-hardware' className='hover:text-white transition'>Architectural Hardware</Link></li>
-              <li><Link to='/category/gate-hardware' className='hover:text-white transition'>Gate Hardware</Link></li>
-              <li><Link to='/category/ironmongery' className='hover:text-white transition'>Ironmongery</Link></li>
-              <li><Link to='/products' className='hover:text-white transition'>View All Products</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className='text-[#F3F4F6] text-xs font-semibold tracking-[0.18em] uppercase mb-5'>Company</h4>
+            <h4 className='text-[#F5F0E6] text-xs font-semibold tracking-[0.18em] uppercase mb-5'>Products</h4>
             <ul className='space-y-2.5 text-sm'>
-              <li><Link to='/about' className='hover:text-[#d97706] transition-colors duration-300'>About Us</Link></li>
-              <li><Link to='/about' className='hover:text-[#d97706] transition-colors duration-300'>Manufacturing</Link></li>
-              <li><Link to='/about' className='hover:text-[#d97706] transition-colors duration-300'>Milestones</Link></li>
-              <li><Link to='/about' className='hover:text-[#d97706] transition-colors duration-300'>Sustainability</Link></li>
-              <li><Link to='/contact' className='hover:text-[#d97706] transition-colors duration-300'>Contact Us</Link></li>
+              <li><Link to='/category/architectural-hardware' className='hover:text-[#C89E47] transition-colors duration-300'>Architectural Hardware</Link></li>
+              <li><Link to='/category/gate-hardware' className='hover:text-[#C89E47] transition-colors duration-300'>Gate Hardware</Link></li>
+              <li><Link to='/category/ironmongery' className='hover:text-[#C89E47] transition-colors duration-300'>Ironmongery</Link></li>
+              <li><Link to='/products' className='hover:text-[#C89E47] transition-colors duration-300'>View All Products</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className='text-[#F3F4F6] text-xs font-semibold tracking-[0.18em] uppercase mb-5'>Get in Touch</h4>
+            <h4 className='text-[#F5F0E6] text-xs font-semibold tracking-[0.18em] uppercase mb-5'>Company</h4>
+            <ul className='space-y-2.5 text-sm'>
+              <li><Link to='/about' className='hover:text-[#C89E47] transition-colors duration-300'>About Us</Link></li>
+              <li><Link to='/about' className='hover:text-[#C89E47] transition-colors duration-300'>Manufacturing</Link></li>
+              <li><Link to='/about' className='hover:text-[#C89E47] transition-colors duration-300'>Milestones</Link></li>
+              <li><Link to='/about' className='hover:text-[#C89E47] transition-colors duration-300'>Sustainability</Link></li>
+              <li><Link to='/contact' className='hover:text-[#C89E47] transition-colors duration-300'>Contact Us</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className='text-[#F5F0E6] text-xs font-semibold tracking-[0.18em] uppercase mb-5'>Get in Touch</h4>
             <ul className='space-y-3 text-sm'>
               <li className='flex gap-2'>
                 <span className='shrink-0 text-[#d97706] font-semibold'>Loc:</span>
                 <span>123 Industrial Area, Aligarh, UP 202001, India</span>
               </li>
               <li className='flex gap-2'>
-                <span className='shrink-0 text-[#d97706] font-semibold'>Email:</span>
-                <a href='mailto:info@hardware.com' className='hover:text-[#d97706] transition-colors duration-300'>info@hardware.com</a>
+                <span className='shrink-0 text-[#C89E47] font-semibold'>Email:</span>
+                <a href='mailto:contactbalaji03@gmail.com' className='hover:text-[#C89E47] transition-colors duration-300'>contactbalaji03@gmail.com</a>
               </li>
             </ul>
 
@@ -83,10 +78,10 @@ const Footer = () => {
 
       <div className='border-t border-white/10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-2 text-xs'>
-          <span>© 2025 Balaji Hardware Co. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Balaji Founders & Engineers. All rights reserved.</span>
           <div className='flex gap-5'>
-            <Link to='#' className='hover:text-[#d97706] transition-colors duration-300'>Privacy Policy</Link>
-            <Link to='#' className='hover:text-[#d97706] transition-colors duration-300'>Terms of Use</Link>
+            <Link to='/privacy-policy' className='hover:text-[#C89E47] transition-colors duration-300'>Privacy Policy</Link>
+            <Link to='/terms' className='hover:text-[#C89E47] transition-colors duration-300'>Terms & Conditions</Link>
           </div>
         </div>
       </div>
@@ -95,5 +90,3 @@ const Footer = () => {
 }
 
 export default Footer
-
-

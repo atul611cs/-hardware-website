@@ -28,17 +28,17 @@ const AdminLogin = () => {
   }
 
   return (
-    <div className='min-h-screen bg-[#121212] text-[#F3F4F6] flex items-center justify-center px-4'>
+    <div className='min-h-screen bg-[#0A0A0A] text-[#F5F0E6] flex items-center justify-center px-4'>
       <div className='w-full max-w-sm'>
         <div className='text-center mb-8 flex flex-col items-center'>
           <div className='w-20 h-20 mb-3 flex items-center justify-center'>
-            <img src={logo} alt='Balaji Hardware' className='w-full h-full object-contain drop-shadow-[0_0_15px_rgba(217,119,6,0.35)]' />
+            <img src={logo} alt='Balaji Founders & Engineers' className='w-full h-full object-contain drop-shadow-[0_0_15px_rgba(200,158,71,0.35)]' />
           </div>
-          <h1 className='text-xl font-bold font-display text-[#F3F4F6]'>Admin Portal</h1>
-          <p className='text-xs text-[#9CA3AF] mt-1'>Balaji Hardware Management Panel</p>
+          <h1 className='text-xl font-bold font-display text-[#F5F0E6]'>Admin Portal</h1>
+          <p className='text-xs text-[#A39A8A] mt-1'>Balaji Founders & Engineers Management Panel</p>
         </div>
 
-        <div className='bg-white rounded-xl border border-gray-100 p-8'>
+        <div className='bg-white rounded-xl border border-gray-100 p-8 admin-page'>
           <form onSubmit={handleSubmit} className='space-y-4'>
             <div>
               <label className='block text-sm font-medium text-gray-700 mb-1'>Email</label>
