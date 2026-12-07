@@ -52,12 +52,12 @@ const PrivacyPolicy = () => {
               <li>
                 Visit our website at{' '}
                 <a
-                  href='http://www.balajifoundersandengineers.com'
+                  href='https://www.balajifoundersandengineers.com'
                   target='_blank'
                   rel='noreferrer'
                   className='text-[#C89E47] hover:underline break-all'
                 >
-                  http://www.balajifoundersandengineers.com
+                  https://www.balajifoundersandengineers.com
                 </a>{' '}
                 or any website of ours that links to this Privacy Notice
               </li>
