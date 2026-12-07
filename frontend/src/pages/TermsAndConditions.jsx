@@ -62,12 +62,12 @@ const TermsAndConditions = () => {
             <p>
               We operate the website{' '}
               <a
-                href='http://www.balajifoundersandengineers.com'
+                href='https://www.balajifoundersandengineers.com'
                 target='_blank'
                 rel='noreferrer'
                 className='text-[#C89E47] hover:underline break-all'
               >
-                http://www.balajifoundersandengineers.com
+                https://www.balajifoundersandengineers.com
               </a>{' '}
               (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
             </p>
@@ -374,7 +374,7 @@ const TermsAndConditions = () => {
             <p>
               We care about data privacy and security. Please review our Privacy Policy:{' '}
               <Link to='/privacy-policy' className='text-[#C89E47] hover:underline break-all'>
-                http://www.balajifoundersandengineers.com/privacy-policy
+                https://www.balajifoundersandengineers.com/privacy-policy
               </Link>
               . By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in India. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in India, then through your continued use of the Services, you are transferring your data to India, and you expressly consent to have your data transferred to and processed in India.
             </p>

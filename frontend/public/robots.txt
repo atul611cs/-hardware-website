@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /daddyiskooolz/
+
+Sitemap: https://www.balajifoundersandengineers.com/sitemap.xml
